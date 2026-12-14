@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">BoranJarvis</string>
+    <string name="accessibility_service_description">BoranJarvis ekranındaki butonları ve metinleri okuyarak verdiğiniz görevleri otonom gerçekleştirir.</string>
+</resources>
