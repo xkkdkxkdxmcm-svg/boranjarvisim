@@ -19,16 +19,21 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK & Gradle Wrapper
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Verify project files
         run: |
-          mkdir -p app/src/main/java/com/boran/jarvis
-          mkdir -p app/src/main/res/layout
-          mkdir -p app/src/main/res/xml
-          mkdir -p app/src/main/res/values
-          gradle wrapper --gradle-version 8.7 --distribution-type bin --no-daemon
+          ls -la
+          test -f settings.gradle
+          test -f build.gradle
+          test -f app/build.gradle
+
+      - name: Setup Gradle Wrapper
+        run: gradle wrapper --gradle-version 8.7 --distribution-type bin --no-daemon
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
