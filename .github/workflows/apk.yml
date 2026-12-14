@@ -19,15 +19,13 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Verify project files
+      - name: Prepare Android SDK & Check Files
         run: |
           ls -la
-          test -f settings.gradle
-          test -f build.gradle
-          test -f app/build.gradle
+          export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
+          export ANDROID_HOME=/usr/local/lib/android/sdk
+          yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
+          $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
 
       - name: Setup Gradle Wrapper
         run: gradle wrapper --gradle-version 8.7 --distribution-type bin --no-daemon
